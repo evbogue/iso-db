@@ -4,7 +4,7 @@
 
 ## Features
 
-- ✅ Unified API: `get`, `put`, `rm`, `list`, `clear`  
+- ✅ Unified API: `get`, `put`, `rm`, `clear`  
 - ✅ Works in **browser** with [localForage](https://github.com/localForage/localForage) (IndexedDB)  
 - ✅ Works in **Deno** with [Deno.Kv](https://deno.land/manual@v1.37.0/runtime/kv)  
 - ✅ In-memory caching for faster reads  
@@ -48,16 +48,6 @@ console.log(user); // { name: "Alice", age: 30 }
 await db.rm("user");
 ```
 
-### List All Keys
-```ts
-const all = await db.list();
-console.log(all);
-// [
-//   { key: 'user', value: { name: "Alice", age: 30 } },
-//   { key: 'count', value: 42 }
-// ]
-```
-
 ### Clear Database
 ```ts
 await db.clear();
@@ -80,11 +70,6 @@ await db.clear();
 <body></body>
 </html>
 ```
-
-## Notes
-- The **in-memory cache** improves read performance but is ephemeral.  
-- The **API is the same** across Deno and browsers.  
-- Future enhancements may include batch operations, TTL, and cross-tab syncing.
 
 ---
 MIT
