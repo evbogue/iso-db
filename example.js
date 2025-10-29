@@ -1,14 +1,12 @@
-import { createIsoDB } from "./mod.js";
+import { createIsoDB } from "./db.js";
 
-const db = await createIsoDB({ namespace: "app1" });
+const db = await createIsoDB("app1");
 
 await db.put("user", { name: "Alice", age: 30 });
 await db.put("count", 42);
 
 console.log(await db.get("user")); // { name: "Alice", age: 30 }
 
-const all = await db.list();
-console.log(all);
 // [
 //   { key: 'user', value: { name: 'Alice', age: 30 } },
 //   { key: 'count', value: 42 }
@@ -16,3 +14,5 @@ console.log(all);
 
 await db.rm("count");
 await db.clear();
+
+console.log(await db.get("user"));
